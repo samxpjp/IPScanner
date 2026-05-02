@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+*.whl
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Build output
+build/
+*.dist/
+*.build/
+*.onefile-build/
+*.spec
+
+# Nuitka
+*.c
+*.h
+*.o
+*.obj
+*.pyz
+*.toc
+*.const
+*.exp
+*.bat
+nuitka-crash-report.xml
+
+# PyInstaller
+*.manifest
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Compiled executables
+*.exe
+
+# Scan output
+scan_result.csv
+
+# Logs
+*.log

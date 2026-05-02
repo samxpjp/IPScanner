@@ -1,0 +1,30 @@
+1.專案目標與需求-復刻Angry IP Scanner的功能與介面
+
+2.使用Python
+
+3.將其模組化避免程式太過冗長，如主程式包含介面，每個功能都分開
+
+4.如何加快整個掃描過程
+
+目錄結構
+ip_scanner/
+│
+├── main.py              # 主程式（啟動 GUI）
+├── gui.py               # GUI 介面控制
+├── scanner.py           # IP 掃描核心邏輯（多線程）
+├── ping_utils.py        # Ping 與 TTL 取得
+├── mac_lookup.py        # 取得 MAC 位址與廠商
+├── hostname_lookup.py   # 主機名解析
+├── port_scan.py         # 埠掃描（可選）
+└── requirements.txt     # 依賴套件
+
+如何加快掃描（實作注意事項）
+1.提高並發數：max_workers 可設 100~500，但要注意本機資源與網路負載。GUI 有提供並發數設定。
+
+2.先 Ping 篩選：程式先 Ping，再對存活主機做 hostname/mac/port 查詢（避免浪費解析離線 IP）。
+
+3.減少 blocking 操作：若 hostname/mac 查詢慢，可把它們放到另一個 thread pool 分開執行（目前簡單做在同執行緒順序執行）。
+
+4.避免不必要的掃描：例如只掃熱門常用埠（若加 port scan）。
+
+5.使用非同步或原生 ICMP 庫（可選）：若願意使用第三方庫（如 aioping 或 scapy）並以 root 權限執行，可更快、更精細地控制；但為兼容與簡單，本 MVP 使用系統 ping。
